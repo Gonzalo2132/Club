@@ -677,6 +677,7 @@ class Caja extends BaseController
         $context = [
             'movimientos' => $resultado,
             'cajaNombre' => $cajaId === 0 ? 'Todas las cajas' : $cajaNombre,
+            'cajaId' => $cajaId,
             'titulo' => 'Movimientos',
             'pagname' => 'Gestión/Movimientos'
         ];

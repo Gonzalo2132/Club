@@ -58,8 +58,8 @@ class Liquidaciones extends BaseController
             'planes' => $planes,
             'planSeleccionado' => old('id_plan', ''),
             'montoTotal' => old('monto', ''),
+            'fechaLiquidacion' => old('fecha_liquidacion', date('Y-m-d')),
             'titulo' => "Nueva Liquidacion",
-            'pagname' => 'Gestión/Nuevo Liquidacion'
         ];
 
         echo view('panel/header', $context);
@@ -76,15 +76,23 @@ class Liquidaciones extends BaseController
         if ($plan === null) {
             return redirect()->back()->withInput()->with('error', 'La selección de planes no es válida.');
         }
+        $fechaLiquidacion = trim((string) $this->request->getPost('fecha_liquidacion'));
+
+        $fechaValidada = \DateTime::createFromFormat('!Y-m-d', $fechaLiquidacion);
+
+        if (!$fechaValidada || $fechaValidada->format('Y-m-d') !== $fechaLiquidacion) {
+            return redirect()->back()->withInput()
+                ->with('error', 'La fecha de liquidación es obligatoria y debe ser válida.');
+        }
 
         $this->liquidaciones->insert([
             'nombre' => $plan['nombre'] ?? 'Sin plan',
             'monto' => $this->request->getPost('monto'),
             'fecha_vencimiento' => $this->request->getPost('fecha_vencimiento'),
+            'fecha_liquidacion' => $fechaLiquidacion,
             'id_plan' => $plan['id'] ?? null,
             'nombre_plan' => $plan['nombre'] ?? 'Sin plan'
         ]);
-
         return redirect()->to(base_url() . 'public/liquidaciones/');
     }
     public function borrar($id)
@@ -109,6 +117,14 @@ class Liquidaciones extends BaseController
             'planes' => $planes,
             'planSeleccionado' => old('id_plan', $liquidacion[0]['id_plan'] ?? ''),
             'montoTotal' => old('monto', $liquidacion[0]['monto']),
+            'fechaLiquidacion' => old(
+                'fecha_liquidacion',
+                substr(
+                    (string) ($liquidacion[0]['fecha_liquidacion'] ?? $liquidacion[0]['fecha_alta'] ?? date('Y-m-d')),
+                    0,
+                    10
+                )
+            ),
             'titulo' => "Edición liquidacion",
             'pagname' => 'Gestión/Edición liquidacion'
         ];
@@ -130,10 +146,20 @@ class Liquidaciones extends BaseController
             return redirect()->back()->withInput()->with('error', 'La selección de planes no es válida.');
         }
 
+        $fechaLiquidacion = trim((string) $this->request->getPost('fecha_liquidacion'));
+
+        $fechaValidada = \DateTime::createFromFormat('!Y-m-d', $fechaLiquidacion);
+
+        if (!$fechaValidada || $fechaValidada->format('Y-m-d') !== $fechaLiquidacion) {
+            return redirect()->back()->withInput()
+                ->with('error', 'La fecha de liquidación es obligatoria y debe ser válida.');
+        }
+
         $this->liquidaciones->update($id, [
             'nombre' => $plan['nombre'] ?? 'Sin plan',
             'monto' => $this->request->getPost('monto'),
             'fecha_vencimiento' => $this->request->getPost('fecha_vencimiento'),
+            'fecha_liquidacion' => $fechaLiquidacion,
             'id_plan' => $plan['id'] ?? null,
             'nombre_plan' => $plan['nombre'] ?? 'Sin plan'
         ]);
