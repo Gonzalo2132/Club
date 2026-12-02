@@ -8,6 +8,12 @@ echo base_url();
     <label class="form-label" for="monto">Monto</label>
     <input class="form-control" type="number" step="0.01" min="0" name="monto" id="monto"
         value="<?= esc($montoTotal); ?>" required>
+    <label class="form-label" for="fecha_liquidacion">Fecha de liquidación</label>
+    <input class="form-control" type="date"
+        name="fecha_liquidacion"
+        id="fecha_liquidacion"
+        value="<?= esc($fechaLiquidacion); ?>"
+        required>
 
     <label class="form-label" for="fecha_vencimiento">Fecha de Vencimiento</label>
     <input class="form-control" type="date" name="fecha_vencimiento" id="fecha_vencimiento" 

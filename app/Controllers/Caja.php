@@ -663,6 +663,7 @@ class Caja extends BaseController
         $context = [
             'movimientos' => $this->obtenerMovimientosDeCaja($cajaId),
             'cajaNombre' => $cajaId === 0 ? 'Todas las cajas' : $cajaNombre,
+            'cajaId' => $cajaId,
             'titulo' => 'Movimientos',
             'pagname' => 'Gestión/Movimientos'
         ];
