@@ -29,7 +29,7 @@ class Socios extends BaseController
     protected $recaudadores;
 
     public function __construct()
-    { //La función constructora
+    {
         $this->socios = new SociosModel();
         $this->zonas = new ZonasModel();
         $this->sociosPlanes = new SociosPlanesModel();
@@ -64,14 +64,7 @@ class Socios extends BaseController
                                ->groupBy('socios.id')
                                ->findAll();
 
-        //Esto serñia una consulta,  "Select * from socios"
-        //$socios = $this->socios->where('activo', $activo)->findAll();
-
-        //Traer todas las zonas
-        $zonas = $this->zonas->where('activo',1)->findAll();
-
-        //Construyo el context
-        //['llave' => valor, 'llave2'=>valor2, etc] llave = nombre variable
+        $zonas = $this->zonas->where('activo', 1)->findAll();
 
         $context = [
             'socios' => $socios,
@@ -80,13 +73,11 @@ class Socios extends BaseController
             'pagname' => "Gestión/socios"
         ];
 
-
-
         echo view('panel/header', $context);
         echo view('socios/listado', $context);
         echo view('panel/footer');
     }
-    //esta función "nuevo "muestra el header el footer y la vista que va a tener el formulario
+
     public function nuevo($activo = 1)
     {
         if (!isset($this->sesion->id_usuario)) {
@@ -97,8 +88,8 @@ class Socios extends BaseController
         $planes = $planesModel->where('activo', 1)->findAll();
         $disciplinas = $this->disciplinas->where('activo', 1)->findAll();
         $recaudadores = $this->recaudadoresPorZona();
-        //este context es para cambiar el título de la página que está esperando el header
         $zonas = $this->zonas->where('activo', $activo)->findAll();
+
         $context = [
             'planes' => $planes,
             'disciplinas' => $disciplinas,
@@ -115,6 +106,7 @@ class Socios extends BaseController
         echo view('socios/nuevo', $context);
         echo view('panel/footer');
     }
+
     public function guardar()
     {
         if (!isset($this->sesion->id_usuario)) {
@@ -147,16 +139,17 @@ class Socios extends BaseController
 
         return redirect()->to(base_url() . 'public/socios/');
     }
+
     public function borrar($id)
     {
         if (!isset($this->sesion->id_usuario)) {
             return redirect()->to(base_url() . 'public/login');
         }
 
-        //$this->socios->update($id, ['activo' => 0]);
         $this->socios->delete($id);
         return redirect()->to(base_url() . 'public/socios/');
     }
+
     public function editar($id)
     {
         if (!isset($this->sesion->id_usuario)) {
@@ -171,7 +164,7 @@ class Socios extends BaseController
         if ($socio === []) {
             return redirect()->to(base_url('public/socios'))->with('error', 'El socio no existe.');
         }
-        $zonas = $this->zonas->where('activo', $status)->findall();     
+        $zonas = $this->zonas->where('activo', $status)->findall();
 
         $planesAsignados = $this->sociosPlanes->where('id_socio', $id)->findAll();
         $misPlanesIds = array_column($planesAsignados, 'id_plan');
@@ -194,12 +187,11 @@ class Socios extends BaseController
             'zonas' => $zonas
         ];
 
-
-
         echo view('panel/header', $context);
         echo view('socios/editar', $context);
         echo view('panel/footer');
     }
+
     public function actualizar($id)
     {
         if (!isset($this->sesion->id_usuario)) {
@@ -232,6 +224,38 @@ class Socios extends BaseController
         return redirect()->to(base_url() . 'public/socios/');
     }
 
+    private function normalizarSoloFecha($valor): ?string
+    {
+        if (empty($valor)) {
+            return null;
+        }
+
+        $texto = trim((string) $valor);
+        if ($texto === '' || str_starts_with($texto, '0000-00-00')) {
+            return null;
+        }
+
+        $ts = strtotime($texto);
+        if ($ts === false) {
+            return null;
+        }
+
+        $fecha = date('Y-m-d', $ts);
+        $anio = (int) substr($fecha, 0, 4);
+        if ($anio < 1900 || $anio > 2100) {
+            return null;
+        }
+
+        return $fecha;
+    }
+
+    private function fechaAplicacionLiquidacion(array $liquidacion): ?string
+    {
+        return $this->normalizarSoloFecha($liquidacion['fecha_liquidacion'] ?? null)
+            ?? $this->normalizarSoloFecha($liquidacion['fecha_vencimiento'] ?? null)
+            ?? $this->normalizarSoloFecha($liquidacion['fecha_alta'] ?? null);
+    }
+
     public function informe($id)
     {
         if (!isset($this->sesion->id_usuario)) {
@@ -244,7 +268,7 @@ class Socios extends BaseController
                 ->with('error', 'El socio no existe.');
         }
 
-        $zona = $this->zonas->find($socio['id_zona']);
+        $zona = !empty($socio['id_zona']) ? $this->zonas->find($socio['id_zona']) : null;
         $recaudador = null;
         if (!empty($socio['id_recaudador'])) {
             $recaudador = $this->recaudadores
@@ -261,6 +285,7 @@ class Socios extends BaseController
             ->where('socios_disciplinas.id_socio', $id)
             ->where('socios_disciplinas.fecha_borrado', null)
             ->findAll();
+
         $planesAsignados = $this->sociosPlanes
             ->select('planes.id, planes.nombre, planes.descripcion')
             ->join('planes', 'planes.id = socios_planes.id_plan')
@@ -273,6 +298,10 @@ class Socios extends BaseController
             array_column($planesAsignados, 'id')
         )));
 
+        $fechaAltaSocio = $this->normalizarSoloFecha(
+            $socio['fecha_alta'] ?? $socio['created_at'] ?? null
+        );
+
         $liquidaciones = [];
         if ($idsPlanesSocio !== []) {
             $liquidaciones = $this->liquidaciones
@@ -280,6 +309,22 @@ class Socios extends BaseController
                 ->whereIn('id_plan', $idsPlanesSocio)
                 ->orderBy('id', 'DESC')
                 ->findAll();
+
+            $liquidaciones = array_values(array_filter(
+                $liquidaciones,
+                function (array $liquidacion) use ($fechaAltaSocio): bool {
+                    if ($fechaAltaSocio === null) {
+                        return true;
+                    }
+
+                    $fechaAplicacion = $this->fechaAplicacionLiquidacion($liquidacion);
+                    if ($fechaAplicacion === null) {
+                        return false;
+                    }
+
+                    return $fechaAplicacion >= $fechaAltaSocio;
+                }
+            ));
         }
 
         $pagos = $this->pagos

@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 15-12-2026 a las 04:04:21
+-- Tiempo de generación: 15-12-2026 a las 14:10:05
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.2.12
 
@@ -47,7 +47,8 @@ INSERT INTO `cajas` (`id`, `denominacion`, `descripcion`, `codigointerno`, `acti
 (2, 'cobrador Julio', 'caja cobrador julio - barrio abadia', 'caja Julio', 1, '2026-08-03 19:25:00', '2026-10-26 20:33:21', '2026-10-26 20:33:21'),
 (3, 'caja septiembre', 'cobrador septiembre', '001001011100', 1, '2026-09-07 20:46:40', '2026-10-26 20:33:18', '2026-10-26 20:33:18'),
 (5, 'Gonzalo Arreseygor', 'Caja personal del recaudador', 'REC-4d1d52a193c9dd7c', 1, '2026-10-26 20:37:05', '2026-10-26 20:37:37', '2026-10-26 20:37:37'),
-(6, 'Gonzalo Arreseygor', 'Caja personal del recaudador', 'REC-e2980a6477b91f56', 1, '2026-10-26 20:39:01', '2026-10-26 20:39:01', NULL);
+(6, 'Gonzalo Arreseygor', 'Caja personal del recaudador', 'REC-e2980a6477b91f56', 1, '2026-10-26 20:39:01', '2026-10-26 20:39:01', NULL),
+(7, 'wqeqwe', 'qweqwe', 'REC-D717CEEE', 1, '2026-12-15 04:37:09', '2026-12-15 04:45:49', '2026-12-15 04:45:49');
 
 -- --------------------------------------------------------
 
@@ -128,16 +129,21 @@ CREATE TABLE `liquidaciones` (
 --
 
 INSERT INTO `liquidaciones` (`id`, `nombre`, `monto`, `fecha_vencimiento`, `activo`, `fecha_alta`, `fecha_edicion`, `fecha_borrado`, `id_plan`, `nombre_plan`, `fecha_liquidacion`) VALUES
-(13, 'Sin plan', 20000, '2026-10-06', 1, '2026-10-05 18:56:53', '2026-10-05 22:06:36', '2026-10-05 22:06:36', NULL, 'Sin plan', NULL),
-(14, 'Cuota General', 40000, '2026-10-06', 1, '2026-10-05 18:58:47', '2026-10-26 19:44:25', '2026-10-26 19:44:25', 3, 'Cuota General', NULL),
-(15, 'Sin plan', 2123, '0000-00-00', 1, '2026-10-05 22:06:45', '2026-10-26 19:44:26', '2026-10-26 19:44:26', NULL, 'Sin plan', NULL),
-(16, 'Cuota General', 20000, '0323-02-23', 1, '2026-10-05 22:10:54', '2026-10-26 19:44:28', '2026-10-26 19:44:28', 3, 'Cuota General', NULL),
-(17, 'Cuota General', 20000, '0000-00-00', 1, '2026-10-26 19:24:41', '2026-10-26 19:44:30', '2026-10-26 19:44:30', 3, 'Cuota General', NULL),
-(22, 'Cuota General', 20000, '2026-10-24', 1, '2026-10-26 19:44:55', '2026-10-26 19:44:55', NULL, 3, 'Cuota General', NULL),
-(23, 'Cuota General Jubilados', 1000, '2026-10-25', 1, '2026-10-26 20:16:26', '2026-10-26 20:16:26', NULL, 4, 'Cuota General Jubilados', NULL),
-(24, 'Cuota General', 20000, '2026-10-27', 1, '2026-10-26 20:39:52', '2026-10-26 20:39:52', NULL, 3, 'Cuota General', NULL),
-(25, 'Cuota General', 900000, '2026-10-26', 1, '2026-10-26 22:11:35', '2026-10-26 22:11:35', NULL, 3, 'Cuota General', NULL),
-(26, 'Cuota General', 1212, '2027-12-23', 1, '2026-12-15 02:53:03', '2026-12-15 02:53:03', NULL, 3, 'Cuota General', NULL);
+(13, 'Sin plan', 20000, '2026-10-06', 1, '2026-10-05 18:56:53', '2026-12-15 10:09:29', '2026-10-05 22:06:36', NULL, 'Sin plan', '2026-10-05'),
+(14, 'Cuota General', 40000, '2026-10-06', 1, '2026-10-05 18:58:47', '2026-12-15 10:09:29', '2026-10-26 19:44:25', 3, 'Cuota General', '2026-10-05'),
+(15, 'Sin plan', 2123, NULL, 1, '2026-10-05 22:06:45', '2026-12-15 10:09:29', '2026-10-26 19:44:26', NULL, 'Sin plan', '2026-10-05'),
+(16, 'Cuota General', 20000, '0323-02-23', 1, '2026-10-05 22:10:54', '2026-12-15 10:09:29', '2026-10-26 19:44:28', 3, 'Cuota General', '2026-10-05'),
+(17, 'Cuota General', 20000, NULL, 1, '2026-10-26 19:24:41', '2026-12-15 10:09:29', '2026-10-26 19:44:30', 3, 'Cuota General', '2026-10-26'),
+(22, 'Cuota General', 20000, '2026-10-24', 1, '2026-10-26 19:44:55', '2026-12-15 10:09:29', NULL, 3, 'Cuota General', '2026-10-26'),
+(23, 'Cuota General Jubilados', 1000, '2026-10-25', 1, '2026-10-26 20:16:26', '2026-12-15 10:09:29', NULL, 4, 'Cuota General Jubilados', '2026-10-26'),
+(24, 'Cuota General', 20000, '2026-10-27', 1, '2026-10-26 20:39:52', '2026-12-15 10:09:29', NULL, 3, 'Cuota General', '2026-10-26'),
+(25, 'Cuota General', 900000, '2026-10-26', 1, '2026-10-26 22:11:35', '2026-12-15 10:09:29', NULL, 3, 'Cuota General', '2026-10-26'),
+(26, 'Cuota General', 1212, '2027-12-23', 1, '2026-12-15 02:53:03', '2026-12-15 10:09:29', NULL, 3, 'Cuota General', '2026-12-15'),
+(27, 'Cuota General', 1200, '2027-09-17', 1, '2026-12-15 03:04:57', '2026-12-15 03:04:57', NULL, 3, 'Cuota General', '2026-12-19'),
+(28, 'Cuota General Jubilados', 12000, '2027-09-17', 1, '2026-12-15 03:05:52', '2026-12-15 03:05:52', NULL, 4, 'Cuota General Jubilados', '2026-12-17'),
+(29, 'Cuota General', 12, '2026-12-01', 1, '2026-12-15 03:15:26', '2026-12-15 03:15:26', NULL, 3, 'Cuota General', '2026-12-01'),
+(30, 'Cuota General', 20000, '2027-07-12', 1, '2026-12-15 12:49:09', '2026-12-15 12:49:09', NULL, 3, 'Cuota General', '2026-12-20'),
+(31, 'Cuota General', 12, '2026-12-02', 1, '2026-12-15 12:56:09', '2026-12-15 12:56:09', NULL, 3, 'Cuota General', '2026-12-02');
 
 -- --------------------------------------------------------
 
@@ -209,19 +215,18 @@ CREATE TABLE `movimientos_caja` (
 --
 
 INSERT INTO `movimientos_caja` (`id`, `caja_origen_id`, `caja_destino_id`, `tipo_movimiento`, `monto`, `concepto`, `fecha`) VALUES
-(1, 2, NULL, 'transferencia', 30000.00, 'Segunda Caja -> Caja Central | pago sep', '2026-08-24 23:52:59'),
-(2, 2, NULL, 'transferencia', 2500.00, 'cobrador Julio -> Caja Central | rendicion septiembre', '2026-08-31 22:12:21'),
-(3, 2, NULL, 'transferencia', 225510.00, 'cobrador Julio -> Caja Central | rendicion septiembre', '2026-08-31 22:13:58'),
 (4, 2, NULL, 'transferencia', 937000.00, 'cobrador Julio -> Caja Central | rendicion septiembre', '2026-08-31 23:32:07'),
 (5, 2, NULL, 'transferencia', 1000.00, 'cobrador Julio -> Caja Central | rendicion septiembre', '2026-08-31 23:32:59'),
-(6, 0, NULL, 'transferencia', 1000.00, 'Caja Central -> cobrador Julio | rendicion septiembre', '2026-09-01 00:05:23'),
 (7, 0, NULL, 'ingreso', 5000.00, 'Castro Delfor -> Caja Central | Pago: 202610 Cuota General - 5000.00 | Socio: Castro Delfor | Forma: Efectivo', '2026-09-28 20:57:05'),
 (8, 0, NULL, 'ingreso', 40000.00, 'Arreseygor gonzalo -> Caja Central | Pago: Handball - 40000.00 | Socio: Arreseygor gonzalo | Forma: Efectivo', '2026-10-05 19:29:16'),
 (9, NULL, 2, 'ingreso', 20000.00, 'Arreseygor Gonzalo -> cobrador Julio | Pago: Cuota General - 20000.00 | Socio: Arreseygor Gonzalo | Forma: Efectivo', '2026-10-26 19:45:32'),
 (10, NULL, 2, 'ingreso', 1000.00, 'Arreseygor Gonzalo -> cobrador Julio | Pago: Cuota General Jubilados - 1000.00 | Socio: Arreseygor Gonzalo | Forma: Efectivo', '2026-10-26 20:17:07'),
 (11, NULL, 6, 'ingreso', 20000.00, 'Arreseygor Gonzalo -> Gonzalo Arreseygor | Pago: Cuota General - 20000.00 | Socio: Arreseygor Gonzalo | Forma: Efectivo', '2026-10-26 20:40:15'),
 (12, NULL, 6, 'ingreso', 900000.00, 'Arreseygor Gonzalo -> Gonzalo Arreseygor | Pago: Cuota General - 900000.00 | Socio: Arreseygor Gonzalo | Forma: Efectivo', '2026-10-26 22:11:50'),
-(13, NULL, 6, 'ingreso', 1212.00, 'Arreseygor Gonzalo -> Gonzalo Arreseygor | Pago: Cuota General - 1212.00 | Socio: Arreseygor Gonzalo | Forma: Efectivo', '2026-12-15 02:53:22');
+(13, NULL, 6, 'ingreso', 1212.00, 'Arreseygor Gonzalo -> Gonzalo Arreseygor | Pago: Cuota General - 1212.00 | Socio: Arreseygor Gonzalo | Forma: Efectivo', '2026-12-15 02:53:22'),
+(14, NULL, 6, 'ingreso', 1200.00, 'Arreseygor Gonzalo -> Gonzalo Arreseygor | Pago: Cuota General - 1200.00 | Socio: Arreseygor Gonzalo | Forma: Efectivo', '2026-12-15 03:06:08'),
+(16, NULL, 6, 'ingreso', 12000.00, 'Arreseygor Gonzalo -> Gonzalo Arreseygor | Pago: Cuota General Jubilados - 12000.00 | Socio: Arreseygor Gonzalo | Forma: Tarjeta', '2026-12-15 04:47:52'),
+(17, NULL, 6, 'ingreso', 20000.00, 'perex marians -> Gonzalo Arreseygor | Pago: Cuota General - 20000.00 | Socio: perex marians | Forma: Efectivo', '2026-12-15 12:49:45');
 
 -- --------------------------------------------------------
 
@@ -265,7 +270,10 @@ INSERT INTO `pagos` (`id`, `id_socio`, `id_liquidacion`, `id_caja`, `forma_pago`
 (17, 7, 23, 2, 'Efectivo', 1000.00, '2026-10-26 00:00:00', '2026-10-26 20:17:07', '2026-10-26 20:17:07', NULL, NULL),
 (18, 7, 24, 6, 'Efectivo', 20000.00, '2026-10-26 00:00:00', '2026-10-26 20:40:15', '2026-10-26 20:40:15', NULL, 10),
 (19, 7, 25, 6, 'Efectivo', 900000.00, '2026-10-26 00:00:00', '2026-10-26 22:11:50', '2026-10-26 22:11:50', NULL, 10),
-(20, 7, 26, 6, 'Efectivo', 1212.00, '2026-12-15 00:00:00', '2026-12-15 02:53:22', '2026-12-15 02:53:22', NULL, 10);
+(20, 7, 26, 6, 'Efectivo', 1212.00, '2026-12-15 00:00:00', '2026-12-15 02:53:22', '2026-12-15 02:53:22', NULL, 10),
+(21, 7, 27, 6, 'Efectivo', 1200.00, '2026-12-15 00:00:00', '2026-12-15 03:06:08', '2026-12-15 03:06:08', NULL, 10),
+(22, 7, 28, 6, 'Tarjeta', 12000.00, '2026-12-15 00:00:00', '2026-12-15 04:47:52', '2026-12-15 04:47:52', NULL, 10),
+(23, 10, 30, 6, 'Efectivo', 20000.00, '2026-12-15 00:00:00', '2026-12-15 12:49:45', '2026-12-15 12:49:45', NULL, 10);
 
 -- --------------------------------------------------------
 
@@ -509,7 +517,8 @@ CREATE TABLE `socios` (
 
 INSERT INTO `socios` (`id`, `nombre`, `apellido`, `id_plan`, `domicilio`, `telefono`, `fecha_nac`, `dni`, `email`, `id_zona`, `activo`, `fecha_alta`, `fecha_edicion`, `fecha_borrado`, `id_tutor`, `id_recaudador`) VALUES
 (6, 'valentin', 'padularrosa', NULL, 'tata', '213123', '2004-03-21', '213124124', '124124124@gmail.com', 2, 1, '2026-10-05 18:57:44', '2026-10-26 18:41:34', '2026-10-26 18:41:34', NULL, NULL),
-(7, 'Gonzalo', 'Arreseygor', NULL, '1asdasdasd', '03436474518', '2004-03-21', '45388731', 'arreseygorgonza@gmail.com', 2, 1, '2026-10-05 18:58:06', '2026-10-26 20:39:25', NULL, NULL, 10);
+(7, 'Gonzalo', 'Arreseygor', NULL, '1asdasdasd', '03436474518', '2004-03-21', '45388731', 'arreseygorgonza@gmail.com', 2, 1, '2026-10-05 18:58:06', '2026-10-26 20:39:25', NULL, NULL, 10),
+(10, 'marians', 'perex', NULL, 'portobelo123', '2321323232', '2000-04-12', '23232424123', '232323@gmail.com', 2, 1, '2026-12-15 12:43:41', '2026-12-15 12:43:41', NULL, NULL, 10);
 
 -- --------------------------------------------------------
 
@@ -573,7 +582,8 @@ INSERT INTO `socios_planes` (`id`, `id_socio`, `id_plan`, `fecha_borrado`) VALUE
 (33, 7, 3, '2026-10-26 20:39:25'),
 (34, 7, 4, '2026-10-26 20:39:25'),
 (35, 7, 3, NULL),
-(36, 7, 4, NULL);
+(36, 7, 4, NULL),
+(37, 10, 3, NULL);
 
 -- --------------------------------------------------------
 
@@ -807,7 +817,7 @@ ALTER TABLE `zonas`
 -- AUTO_INCREMENT de la tabla `cajas`
 --
 ALTER TABLE `cajas`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT de la tabla `disciplinas`
@@ -825,7 +835,7 @@ ALTER TABLE `gastos_caja`
 -- AUTO_INCREMENT de la tabla `liquidaciones`
 --
 ALTER TABLE `liquidaciones`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=32;
 
 --
 -- AUTO_INCREMENT de la tabla `migrations`
@@ -837,13 +847,13 @@ ALTER TABLE `migrations`
 -- AUTO_INCREMENT de la tabla `movimientos_caja`
 --
 ALTER TABLE `movimientos_caja`
-  MODIFY `id` int(11) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+  MODIFY `id` int(11) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
 
 --
 -- AUTO_INCREMENT de la tabla `pagos`
 --
 ALTER TABLE `pagos`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
 
 --
 -- AUTO_INCREMENT de la tabla `planes`
@@ -867,7 +877,7 @@ ALTER TABLE `roles`
 -- AUTO_INCREMENT de la tabla `socios`
 --
 ALTER TABLE `socios`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT de la tabla `socios_disciplinas`
@@ -879,7 +889,7 @@ ALTER TABLE `socios_disciplinas`
 -- AUTO_INCREMENT de la tabla `socios_planes`
 --
 ALTER TABLE `socios_planes`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=37;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=38;
 
 --
 -- AUTO_INCREMENT de la tabla `socios_tutores`

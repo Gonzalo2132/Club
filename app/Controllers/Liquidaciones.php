@@ -294,6 +294,46 @@ class Liquidaciones extends BaseController
         return $query->first() !== null;
     }
 
+    /**
+     * Devuelve una fecha normalizada 'Y-m-d' o null si no es válida.
+     */
+    private function normalizarSoloFecha($valor): ?string
+    {
+        if (empty($valor)) {
+            return null;
+        }
+
+        $texto = trim((string) $valor);
+        if ($texto === '' || str_starts_with($texto, '0000-00-00')) {
+            return null;
+        }
+
+        $ts = strtotime($texto);
+        if ($ts === false) {
+            return null;
+        }
+
+        $fecha = date('Y-m-d', $ts);
+        // Evita años corruptos tipo '0323-02-23'
+        $anio = (int) substr($fecha, 0, 4);
+        if ($anio < 1900 || $anio > 2100) {
+            return null;
+        }
+
+        return $fecha;
+    }
+
+    /**
+     * Obtiene la fecha de aplicación/emisión de la liquidación para decidir si corresponde al socio.
+     * Prioriza `fecha_liquidacion`, luego `fecha_vencimiento`, y por último `fecha_alta`.
+     */
+    private function fechaAplicacionLiquidacion(array $liquidacion): ?string
+    {
+        return $this->normalizarSoloFecha($liquidacion['fecha_liquidacion'] ?? null)
+            ?? $this->normalizarSoloFecha($liquidacion['fecha_vencimiento'] ?? null)
+            ?? $this->normalizarSoloFecha($liquidacion['fecha_alta'] ?? null);
+    }
+
     public function listado_socio($idSocio)
     {
         if (!isset($this->sesion->id_usuario)) {
@@ -306,20 +346,41 @@ class Liquidaciones extends BaseController
                 ->with('error', 'El socio no existe');
         }
 
-        $liquidaciones = $this->liquidaciones->where('activo', 1)->findAll();
+        $fechaAltaSocio = $this->normalizarSoloFecha(
+            $socio['fecha_alta'] ?? $socio['created_at'] ?? null
+        );
 
         $planesSocio = $this->sociosPlanes
             ->where('id_socio', $idSocio)
             ->findAll();
+
         $idsPlanesSocio = array_map(
             'intval',
             array_column($planesSocio, 'id_plan')
         );
+
+        $liquidaciones = $this->liquidaciones->where('activo', 1)->findAll();
+
         $liquidaciones = array_values(array_filter(
             $liquidaciones,
-            static fn(array $liquidacion): bool =>
-                !empty($liquidacion['id_plan'])
-                && in_array((int) $liquidacion['id_plan'], $idsPlanesSocio, true)
+            function (array $liquidacion) use ($idsPlanesSocio, $fechaAltaSocio): bool {
+                $idPlan = (int) ($liquidacion['id_plan'] ?? 0);
+                if ($idPlan <= 0 || !in_array($idPlan, $idsPlanesSocio, true)) {
+                    return false;
+                }
+
+                if ($fechaAltaSocio === null) {
+                    return true;
+                }
+
+                $fechaAplicacion = $this->fechaAplicacionLiquidacion($liquidacion);
+                if ($fechaAplicacion === null) {
+                    return false;
+                }
+
+                // Solo liquidaciones cuya fecha de aplicación sea igual o posterior al alta del socio
+                return $fechaAplicacion >= $fechaAltaSocio;
+            }
         ));
 
         $pagos = $this->pagos
