@@ -51,7 +51,7 @@
     </div>
 
     <script src="<?= base_url('public/js/vendor/jquery/jquery.min.js'); ?>"></script>
-    <script src="<?= base_url('public/vendor/bootstrap/js/bootstrap.bundle.min.js'); ?>"></script>
+    <script src="<?= base_url('public/js/vendor/bootstrap/js/bootstrap.bundle.min.js'); ?>"></script>
     <script src="<?= base_url('public/js/sb-admin-2.min.js'); ?>"></script>
 </body>
 </html>

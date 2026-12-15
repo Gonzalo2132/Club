@@ -37,6 +37,8 @@ Este sistema surge de la necesidad institucional de:
 3. ▶️ Acceder vía localhost/club/public.
 4. 🔑 Iniciar sesión en el sistema y comenzar a operar.
 
+Las hojas de estilo, iconos y scripts usados por las vistas se sirven desde archivos locales del proyecto; no se necesita internet para cargar la interfaz.
+
 ### Datos de demostración
 
 Para reemplazar los datos de `club` por registros ficticios, desde la raíz del proyecto ejecuta en PowerShell:

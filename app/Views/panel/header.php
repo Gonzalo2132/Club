@@ -21,12 +21,10 @@ $esAdministrador = $accessControl->isAdministrator((int) session()->get('id_usua
     <!-- Custom fonts for this template-->
     <link href="<?php echo base_url(); ?>public/js/vendor/fontawesome-free/css/all.min.css" rel="stylesheet"
         type="text/css">
-    <link href="<?php echo base_url(); ?>public/css/nunito-local.css" rel="stylesheet" type="text/css">
-
     <!-- Custom styles for this template-->
     <link href="<?php echo base_url(); ?>public/css/sb-admin-2.min.css" rel="stylesheet">
     <link href="<?php echo base_url(); ?>public/js/vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet">
-    <link href="<?php echo base_url(); ?>public/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+    <link href="<?php echo base_url(); ?>public/vendor/bootstrap-icons-1.13.1/bootstrap-icons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="<?= base_url('public/style.css') ?>">
 
 </head>
