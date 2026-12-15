@@ -6,7 +6,7 @@
 <?php if (can_action('socios', 'crear')): ?>
 <a class="btn btn-primary" href="<?php
                                     echo base_url();
-                                    ?>public/socios/nuevo">+ Nuevo socio</a>
+                                    ?>public/socios/nuevo"><i class="fas fa-plus"></i> Nuevo socio</a>
 <?php endif ?>
 <br>
 <br>
@@ -56,31 +56,31 @@
 
             echo '<td>';
             if (can_action('socios', 'editar')) {
-                echo '<a class ="btn btn-warning"
+                echo '<a class="btn btn-warning btn-sm"
          href="' . base_url() . 'public/socios/editar/' . $socio['id'] . '"
         title="Editar">
-        <i class="bi bi-pencil"></i>
+        <i class="fas fa-edit"></i>
          </a>';
             }
             if (can_action('socios', 'eliminar')) {
-                echo '<a class ="btn btn-danger"
+                echo '<a class="btn btn-danger btn-sm"
          href="' . base_url() . 'public/socios/borrar/' . $socio['id'] . '"
         title="Borrar">
-        <i class="bi bi-trash"></i>
+        <i class="fas fa-trash-alt"></i>
          </a>';
             }
             if (can_action('socios', 'ver')) {
-                echo '<a class="btn btn-secondary"
+                echo '<a class="btn btn-secondary btn-sm"
          href="' . base_url() . 'public/socios/informe/' . $socio['id'] . '"
         title="Vista previa del socio" aria-label="Vista previa del socio">
-        <i class="bi bi-eye"></i>
+        <i class="fas fa-eye"></i>
          </a>';
             }
             if (can_action('liquidaciones', 'ver')) {
-                echo '<a class="btn btn-info"
+                echo '<a class="btn btn-info btn-sm"
          href="' . base_url() . 'public/liquidaciones/listado_socio/' . $socio['id'] . '"
         title="Ver pagos">
-        <i class="bi bi-cash-stack"></i>
+        <i class="fas fa-money-bill-wave"></i>
          </a>';
             }
             echo '</td>';

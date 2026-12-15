@@ -1,14 +1,18 @@
 <?php if (session()->getFlashdata('error')) : ?>
     <div class="alert alert-danger alert-dismissible fade show" role="alert">
         <?= session()->getFlashdata('error') ?>
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        <button type="button" class="close" data-dismiss="alert" aria-label="Cerrar">
+            <span aria-hidden="true">&times;</span>
+        </button>
     </div>
 <?php endif; ?>
 
 <?php if (session()->getFlashdata('success')) : ?>
     <div class="alert alert-success alert-dismissible fade show" role="alert">
         <?= session()->getFlashdata('success') ?>
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        <button type="button" class="close" data-dismiss="alert" aria-label="Cerrar">
+            <span aria-hidden="true">&times;</span>
+        </button>
     </div>
 <?php endif; ?>
 
@@ -17,15 +21,17 @@
         <h3 class="mb-0">Cajas y movimientos</h3>
         <div class="d-flex gap-2">
             <?php if (can_action('cajas', 'ver')): ?>
-                <a class="btn btn-outline-primary" href="<?= base_url('public/cajas/gastos') ?>">
-                    <i class="bi bi-receipt"></i> Ver gastos
+                <a class="btn btn-outline-primary mr-1" href="<?= base_url('public/cajas/gastos') ?>">
+                    <i class="fas fa-receipt"></i> Ver gastos
                 </a>
             <?php endif ?>
             <?php if (can_action('cajas', 'crear')): ?>
-                <a class="btn btn-success" href="<?= base_url('public/cajas/nuevo-gasto') ?>">
-                    <i class="bi bi-dash-circle"></i> Registrar gasto
+                <a class="btn btn-success mr-1" href="<?= base_url('public/cajas/nuevo-gasto') ?>">
+                    <i class="fas fa-minus-circle"></i> Registrar gasto
                 </a>
-            <a class="btn btn-primary" href="<?= base_url(); ?>public/cajas/nuevo">+ Nueva caja</a>
+                <a class="btn btn-primary" href="<?= base_url(); ?>public/cajas/nuevo">
+                    <i class="fas fa-plus"></i> Nueva caja
+                </a>
             <?php endif ?>
         </div>
     </div>
@@ -49,18 +55,18 @@
                     </div>
                     <div class="card-footer bg-transparent border-0 pt-0">
                         <?php if (can_action('cajas', 'editar')): ?>
-                        <a class="btn btn-sm btn-warning me-1" href="<?= base_url() ?>public/cajas/editar/<?= $caja['id'] ?>" title="Editar">
-                            <i class="bi bi-pencil"></i>
+                        <a class="btn btn-sm btn-warning mr-1" href="<?= base_url() ?>public/cajas/editar/<?= $caja['id'] ?>" title="Editar">
+                            <i class="fas fa-edit"></i>
                         </a>
                         <?php endif ?>
                         <?php if (can_action('cajas', 'eliminar')): ?>
-                        <a class="btn btn-sm btn-danger me-1" href="<?= base_url() ?>public/cajas/borrar/<?= $caja['id'] ?>" title="Borrar" onclick="return confirm('¿Seguro que deseas borrar esta caja?');">
-                            <i class="bi bi-trash"></i>
+                        <a class="btn btn-sm btn-danger mr-1" href="<?= base_url() ?>public/cajas/borrar/<?= $caja['id'] ?>" title="Borrar" onclick="return confirm('¿Seguro que deseas borrar esta caja?');">
+                            <i class="fas fa-trash-alt"></i>
                         </a>
                         <?php endif ?>
                         <?php if (can_action('cajas', 'ver')): ?>
                         <a class="btn btn-sm btn-info" href="<?= base_url() ?>public/cajas/movimientos/<?= $caja['id'] ?>" title="Ver movimientos">
-                            <i class="bi bi-list-ul"></i>
+                            <i class="fas fa-list-ul"></i>
                         </a>
                         <?php endif ?>
                     </div>
@@ -78,7 +84,7 @@
                 <div class="row g-3 align-items-end">
                     <div class="col-md-3">
                         <label class="form-label">Caja origen</label>
-                        <select name="caja_origen_id" class="form-select" required>
+                        <select name="caja_origen_id" class="form-select form-control" required>
                             <option value="">Seleccionar</option>
                             <!-- El bucle ahora imprime la Caja Central automáticamente -->
                             <?php foreach ($cajas as $caja) : ?>
@@ -88,7 +94,7 @@
                     </div>
                     <div class="col-md-3">
                         <label class="form-label">Caja destino</label>
-                        <select name="caja_destino_id" class="form-select" required>
+                        <select name="caja_destino_id" class="form-select form-control" required>
                             <option value="">Seleccionar</option>
                             <!-- El bucle ahora imprime la Caja Central automáticamente -->
                             <?php foreach ($cajas as $caja) : ?>
@@ -105,7 +111,7 @@
                         <input type="text" name="concepto" class="form-control" placeholder="Ej: Cobranza, entrega, recaudación">
                     </div>
                     <div class="col-md-1">
-                        <button type="submit" class="btn btn-success w-100">Guardar</button>
+                        <button type="submit" class="btn btn-success w-100 btn-block">Guardar</button>
                     </div>
                 </div>
             </form>
@@ -145,7 +151,7 @@
                                 <td>
                                     <?php if (can_action('cajas', 'editar') && is_numeric($movimiento['id'] ?? null)) : ?>
                                         <a class="btn btn-sm btn-warning" href="<?= base_url('public/cajas/editar-movimiento/' . (int) $movimiento['id']) ?>" title="Editar movimiento">
-                                            <i class="bi bi-pencil"></i>
+                                            <i class="fas fa-edit"></i>
                                         </a>
                                     <?php endif; ?>
                                     <?php if (can_action('cajas', 'eliminar') && is_numeric($movimiento['id'] ?? null)) : ?>
@@ -153,7 +159,7 @@
                                               class="d-inline" onsubmit="return confirm('¿Seguro que deseas eliminar este movimiento?');">
                                             <?= csrf_field() ?>
                                             <button type="submit" class="btn btn-sm btn-danger" title="Eliminar movimiento">
-                                                <i class="bi bi-trash"></i>
+                                                <i class="fas fa-trash-alt"></i>
                                             </button>
                                         </form>
                                     <?php endif; ?>
