@@ -1,53 +1,46 @@
-<?php
-#echo $titulo;
-?>
-<br>
-<br>
-<?php if (can_action('liquidaciones', 'crear')): ?>
-<a class="btn btn-primary" href="<?php 
-echo base_url();
-?>public/liquidaciones/nuevo">+ Nueva Liquidacion</a>
+<br><br>
+<?php if (function_exists('can_action') ? can_action('liquidaciones', 'crear') : true): ?>
+    <a class="btn btn-primary" href="<?= base_url('public/liquidaciones/nuevo'); ?>">➕ Nueva Liquidacion</a>
 <?php endif ?>
-<br>
-<br>
-<table class="table table-hover"id="contenido-lista">
-    <thead>
-        <th>#</th>
-        <th>Monto</th>
-        <th>ID Plan</th>
-        <th>Liquidación / Plan</th>
-        <th>Fecha de Vencimiento</th>
-        <th>Acciones</th>
+<br><br>
 
+<div class="table-responsive">
+    <table class="table table-hover" id="contenido-lista">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Monto</th>
+                <th>ID Plan</th>
+                <th>Liquidación / Plan</th>
+                <th>Fecha de Vencimiento</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php foreach ($liquidaciones as $liquidacion) { ?>
+                <?php $idLiq = (int) $liquidacion['id']; ?>
+                <tr>
+                    <td><?= $idLiq; ?></td>
+                    <td>$<?= number_format((float) $liquidacion['monto'], 2, ',', '.'); ?></td>
+                    <td><?= esc($liquidacion['id_plan'] ?? '-'); ?></td>
+                    <td><?= esc($liquidacion['nombre_plan'] ?: $liquidacion['nombre']); ?></td>
+                    <td><?= !empty($liquidacion['fecha_vencimiento']) ? esc(date('d/m/Y', strtotime($liquidacion['fecha_vencimiento']))) : '-'; ?></td>
+                    <td class="text-nowrap">
+                        <a class="btn btn-info btn-sm" href="<?= base_url('public/liquidaciones/ver/' . $idLiq); ?>" title="Vista previa">👁️</a>
 
+                        <?php if (function_exists('can_action') ? can_action('liquidaciones', 'editar') : true) { ?>
+                            <a class="btn btn-warning btn-sm" href="<?= base_url('public/liquidaciones/editar/' . $idLiq); ?>" title="Editar">✏️</a>
+                        <?php } ?>
 
-        
+                        <a class="btn btn-success btn-sm" href="<?= base_url('public/liquidaciones/pagar/' . $idLiq); ?>" title="Pagar">💵</a>
 
-    </thead>
-    <tbody>
-
-
-<?php
-foreach ($liquidaciones as $liquidacion) {
-    echo '<tr>';
-    echo '<td>' . $liquidacion['id'] . '</td>';
-    echo '<td>$' . $liquidacion['monto'] . '</td>';
-    echo '<td>' . esc($liquidacion['id_plan'] ?? '-') . '</td>';
-    echo '<td>' . esc($liquidacion['nombre_plan'] ?: $liquidacion['nombre']) . '</td>';
-    echo '<td>' . date('d/m/Y', strtotime($liquidacion['fecha_vencimiento'])) . '</td>';
-
-    
-    echo '<td>';
-    if (can_action('liquidaciones', 'editar')) {
-        echo '<a class="btn btn-warning" href="' . base_url() . 'public/liquidaciones/editar/' . $liquidacion['id'] . '">Editar</a>';
-    }
-    if (can_action('liquidaciones', 'eliminar')) {
-        echo '<a class="btn btn-danger" href="' . base_url() . 'public/liquidaciones/borrar/' . $liquidacion['id'] . '">Borrar</a>';
-    }
-    echo '</td>';
-        echo '</tr>';
-    }
-    ?>
-
+                        <?php if (function_exists('can_action') ? can_action('liquidaciones', 'eliminar') : true) { ?>
+                            <a class="btn btn-danger btn-sm" href="<?= base_url('public/liquidaciones/borrar/' . $idLiq); ?>" title="Borrar"
+                                onclick="return confirm('¿Borrar esta liquidación?');">🗑️</a>
+                        <?php } ?>
+                    </td>
+                </tr>
+            <?php } ?>
         </tbody>
     </table>
+</div>

@@ -1,7 +1,13 @@
-.cliente{
-    color: #ff822f
+/* ==========================================================================
+   Estilos personalizados del sistema - Gestión de Socios C.A.S. (Offline)
+   ========================================================================== */
+
+/* Marca / acento */
+.cliente {
+    color: #ff822f;
 }
 
+/* Prevención de desbordes en contenedores y tablas */
 #wrapper,
 #content-wrapper,
 #content {
@@ -9,7 +15,8 @@
     width: 100%;
 }
 
-#content .container-fluid {
+#content .container-fluid,
+#content .dataTables_wrapper {
     max-width: 100%;
 }
 
@@ -24,10 +31,33 @@
     width: max-content;
 }
 
-#content .dataTables_wrapper {
-    max-width: 100%;
+/* Contraste legible en badges y estados sin depender de estilos externos */
+.badge {
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.35em 0.6em;
 }
 
+.badge-success,
+.badge-danger,
+.badge-primary,
+.badge-secondary,
+.badge-info {
+    color: #ffffff;
+}
+
+.badge-warning {
+    color: #212529;
+}
+
+/* Evita que filas anuladas o inactivas pierdan legibilidad */
+.table-secondary,
+.table-secondary > td,
+.table-secondary > th {
+    color: #212529;
+}
+
+/* Ajustes responsivos para pantallas pequeñas */
 @media (max-width: 767.98px) {
     #content .container-fluid {
         padding-right: 0.75rem;

@@ -2,12 +2,12 @@
     <h2>Vista previa del socio</h2>
     <div>
         <?php if (can_action('socios', 'editar')): ?>
-        <a class="btn btn-warning" href="<?= base_url('public/socios/editar/' . $socio['id']); ?>">
+        <a class="btn btn-warning" href="<?= base_url('public/socios/editar/' . (int) $socio['id']); ?>">
             <i class="bi bi-pencil"></i> Editar
         </a>
         <?php endif ?>
         <?php if (can_action('liquidaciones', 'ver')): ?>
-        <a class="btn btn-info" href="<?= base_url('public/liquidaciones/listado_socio/' . $socio['id']); ?>">
+        <a class="btn btn-info" href="<?= base_url('public/liquidaciones/listado_socio/' . (int) $socio['id']); ?>">
             <i class="bi bi-cash-stack"></i> Ver pagos
         </a>
         <?php endif ?>
@@ -53,7 +53,7 @@
     <div class="card-body">
         <?php if ($disciplinas): ?>
             <?php foreach ($disciplinas as $disciplina): ?>
-                <span class="badge bg-success text-white me-1"><?= esc($disciplina['nombre']); ?></span>
+                <span class="badge badge-success text-white font-weight-bold px-2 py-1 mr-1"><?= esc($disciplina['nombre']); ?></span>
             <?php endforeach ?>
         <?php else: ?>
             <span>El socio no está inscripto en disciplinas.</span>
@@ -85,7 +85,7 @@
     <div class="card-body">
         <?php if ($planes) { ?>
             <?php foreach ($planes as $plan) { ?>
-                <span class="badge bg-info text-dark me-1"><?= esc($plan['nombre']); ?></span>
+                <span class="badge badge-info text-white font-weight-bold px-2 py-1 mr-1"><?= esc($plan['nombre']); ?></span>
             <?php } ?>
         <?php } else { ?>
             <span>El socio no tiene planes asignados.</span>
@@ -97,7 +97,7 @@
     <div class="card-header">Liquidaciones y pagos</div>
     <div class="table-responsive">
         <table class="table table-hover mb-0">
-            <thead>
+            <thead class="thead-light">
                 <tr>
                     <th>#</th>
                     <th>Liquidación</th>
@@ -121,13 +121,13 @@
                             <td>
                                 <?php $estado = $item['estado'] ?? 'Pendiente'; ?>
                                 <?php if ($estado === 'Pagado'): ?>
-                                    <span class="badge bg-success">Pagado</span>
+                                    <span class="badge badge-success text-white font-weight-bold px-2 py-1">Pagado</span>
                                 <?php elseif ($estado === 'Pago vencido'): ?>
-                                    <span class="badge bg-danger">Pago vencido</span>
+                                    <span class="badge badge-danger text-white font-weight-bold px-2 py-1">Pago vencido</span>
                                 <?php elseif ($estado === 'Pago parcial'): ?>
-                                    <span class="badge bg-info text-dark">Pago parcial</span>
+                                    <span class="badge badge-info text-white font-weight-bold px-2 py-1">Pago parcial</span>
                                 <?php else: ?>
-                                    <span class="badge bg-warning text-dark">Pendiente</span>
+                                    <span class="badge badge-warning text-dark font-weight-bold px-2 py-1">Pendiente</span>
                                 <?php endif; ?>
                             </td>
                         </tr>

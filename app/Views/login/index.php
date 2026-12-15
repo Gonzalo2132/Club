@@ -1,50 +1,57 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gestion Socios CAS</title>
-    <link rel="icon" type="image/png" href="<?= base_url('public/img/sarmiento_icon.png') ?>">
-    <link href="<?php echo base_url(); ?>public/js/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
-    <link
-        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
-        rel="stylesheet">
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title><?= esc($titulo ?? 'Iniciar Sesión'); ?></title>
 
-    <!-- Custom styles for this template-->
-    <link href="<?php echo base_url(); ?>public/css/sb-admin-2.min.css" rel="stylesheet">
-
+    <link href="<?= base_url('public/js/vendor/fontawesome-free/css/all.min.css'); ?>" rel="stylesheet" type="text/css">
+    <link href="<?= base_url('public/css/sb-admin-2.min.css'); ?>" rel="stylesheet">
+    <link href="<?= base_url('public/css/custom.css'); ?>" rel="stylesheet">
 </head>
+<body class="bg-gradient-primary">
 
-<body>
     <div class="container">
         <div class="row justify-content-center">
-            <div class="col-md-4">
-                <div class="card shadow">
-                    <div class="card-body">
-                        <h3 class="card-title text-center mb-4">Login</h3>
-                        <form action="<?php echo base_url(); ?>public/login/validar" method="post">
-
-                            <div class="form-group">
-                                <input type="text" name="username" class="form-control form-control-user"
-                                    placeholder="Nombre de Usuario" required>
+            <div class="col-xl-6 col-lg-8 col-md-9">
+                <div class="card o-hidden border-0 shadow-lg my-5">
+                    <div class="card-body p-0">
+                        <div class="p-5">
+                            <div class="text-center">
+                                <h1 class="h4 text-gray-900 mb-4">¡Bienvenido!</h1>
                             </div>
-                            <div class="form-group">
-                                <input type="password" name="clave" class="form-control form-control-user"
-                                    placeholder="Contraseña" required>
-                            </div>
-                            <button type="submit" class="btn btn-primary btn-user btn-block">
-                                Ingresar
-                            </button>
 
-                        </form>
+                            <?php if (session()->getFlashdata('error')): ?>
+                                <div class="alert alert-danger"><?= esc(session()->getFlashdata('error')); ?></div>
+                            <?php endif; ?>
+
+                            <form class="user" action="<?= base_url('public/login/validar'); ?>" method="post">
+                                <?= csrf_field(); ?>
+                                <div class="form-group mb-3">
+                                    <input type="text" class="form-control form-control-user"
+                                        id="username" name="username"
+                                        value="<?= esc(old('username', '')); ?>"
+                                        placeholder="Ingresar usuario..." required>
+                                </div>
+                                <div class="form-group mb-3">
+                                    <input type="password" class="form-control form-control-user"
+                                        id="clave" name="clave"
+                                        placeholder="Contraseña" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-user btn-block">
+                                    Ingresar
+                                </button>
+                            </form>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
+    <script src="<?= base_url('public/js/vendor/jquery/jquery.min.js'); ?>"></script>
+    <script src="<?= base_url('public/vendor/bootstrap/js/bootstrap.bundle.min.js'); ?>"></script>
+    <script src="<?= base_url('public/js/sb-admin-2.min.js'); ?>"></script>
 </body>
-
 </html>

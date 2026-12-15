@@ -268,44 +268,66 @@ class Socios extends BaseController
             ->where('socios_planes.fecha_borrado', null)
             ->findAll();
 
-        $liquidaciones = $this->liquidaciones->findAll();
-        $idsPlanesSocio = array_map(
+        $idsPlanesSocio = array_values(array_unique(array_map(
             'intval',
             array_column($planesAsignados, 'id')
-        );
-        $liquidaciones = array_values(array_filter(
-            $liquidaciones,
-            static fn(array $liquidacion): bool =>
-                empty($liquidacion['id_plan'])
-                || in_array((int) $liquidacion['id_plan'], $idsPlanesSocio, true)
-        ));
+        )));
+
+        $liquidaciones = [];
+        if ($idsPlanesSocio !== []) {
+            $liquidaciones = $this->liquidaciones
+                ->where('activo', 1)
+                ->whereIn('id_plan', $idsPlanesSocio)
+                ->orderBy('id', 'DESC')
+                ->findAll();
+        }
 
         $pagos = $this->pagos
             ->where('id_socio', $id)
             ->where('fecha_borrado', null)
+            ->orderBy('fecha_pago', 'DESC')
+            ->orderBy('id', 'DESC')
             ->findAll();
 
         $hoy = date('Y-m-d');
         $informeLiquidaciones = [];
+        $totalLiquidado = 0.0;
+        $totalAbonado = 0.0;
+        $saldoPendienteTotal = 0.0;
+        $montoPendiente = 0.0;
+        $montoVencido = 0.0;
+        $cantidadPendientes = 0;
+        $cantidadVencidas = 0;
+
         foreach ($liquidaciones as $liquidacion) {
-            $pagosLiquidacion = array_filter(
+            $pagosLiquidacion = array_values(array_filter(
                 $pagos,
                 static fn(array $pago): bool =>
-                    (int) $pago['id_liquidacion'] === (int) $liquidacion['id']
-            );
+                    (int) ($pago['id_liquidacion'] ?? 0) === (int) $liquidacion['id']
+            ));
             $totalPagado = round(array_sum(array_map(
-                static fn(array $pago): float => (float) $pago['monto'],
+                static fn(array $pago): float => (float) ($pago['monto'] ?? 0),
                 $pagosLiquidacion
             )), 2);
-            $monto = (float) $liquidacion['monto'];
-            $saldoPendiente = max(0, round($monto - $totalPagado, 2));
+            $monto = round((float) ($liquidacion['monto'] ?? 0), 2);
+            $saldoPendiente = max(0.0, round($monto - $totalPagado, 2));
+            $ultimoPago = $pagosLiquidacion[0] ?? null;
+
+            $fechaImpacto = $liquidacion['fecha_liquidacion'] ?? $liquidacion['fecha_alta'] ?? null;
+            $fechaImpactoNorm = !empty($fechaImpacto)
+                ? date('Y-m-d', strtotime((string) $fechaImpacto))
+                : null;
 
             $fechaVenc = !empty($liquidacion['fecha_vencimiento'])
-                ? date('Y-m-d', strtotime($liquidacion['fecha_vencimiento']))
+                ? date('Y-m-d', strtotime((string) $liquidacion['fecha_vencimiento']))
                 : null;
+
+            $impactoVigente = ($fechaImpactoNorm === null) || ($fechaImpactoNorm <= $hoy);
 
             if ($saldoPendiente <= 0) {
                 $estado = 'Pagado';
+            } elseif (!$impactoVigente) {
+                $estado = 'Pendiente (futura)';
             } elseif ($fechaVenc !== null && $fechaVenc < $hoy) {
                 $estado = 'Pago vencido';
             } elseif ($totalPagado > 0 && $totalPagado < $monto) {
@@ -314,8 +336,24 @@ class Socios extends BaseController
                 $estado = 'Pendiente';
             }
 
+            $totalLiquidado = round($totalLiquidado + $monto, 2);
+            $totalAbonado = round($totalAbonado + $totalPagado, 2);
+
+            if ($saldoPendiente > 0) {
+                $saldoPendienteTotal = round($saldoPendienteTotal + $saldoPendiente, 2);
+                if ($impactoVigente) {
+                    $montoPendiente = round($montoPendiente + $saldoPendiente, 2);
+                    $cantidadPendientes++;
+                }
+                if ($estado === 'Pago vencido') {
+                    $montoVencido = round($montoVencido + $saldoPendiente, 2);
+                    $cantidadVencidas++;
+                }
+            }
+
             $informeLiquidaciones[] = [
                 'liquidacion' => $liquidacion,
+                'pago' => $ultimoPago,
                 'total_pagado' => $totalPagado,
                 'saldo_pendiente' => $saldoPendiente,
                 'estado' => $estado,
@@ -327,9 +365,23 @@ class Socios extends BaseController
             'zona' => $zona,
             'recaudador' => $recaudador,
             'planes' => $planesAsignados,
+            'planesSocio' => $planesAsignados,
             'disciplinas' => $disciplinasAsignadas,
             'tutores' => $tutores,
             'liquidaciones' => $informeLiquidaciones,
+            'historialLiquidaciones' => $informeLiquidaciones,
+            'resumenPagos' => [
+                'cantidad_pagos' => count($pagos),
+                'total_abonado' => $totalAbonado,
+                'total_liquidado' => $totalLiquidado,
+                'saldo_pendiente' => $saldoPendienteTotal,
+            ],
+            'resumenDeudas' => [
+                'cantidad_pendientes' => $cantidadPendientes,
+                'cantidad_vencidas' => $cantidadVencidas,
+                'monto_pendiente' => $montoPendiente,
+                'monto_vencido' => $montoVencido,
+            ],
             'titulo' => 'Vista previa del socio',
             'pagname' => 'Gestión/Informe de socio'
         ];

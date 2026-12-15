@@ -1,14 +1,18 @@
 <?php if (session()->getFlashdata('error')) : ?>
     <div class="alert alert-danger alert-dismissible fade show" role="alert">
         <?= esc(session()->getFlashdata('error')) ?>
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        <button type="button" class="close" data-dismiss="alert" aria-label="Cerrar">
+            <span aria-hidden="true">&times;</span>
+        </button>
     </div>
 <?php endif; ?>
 
 <?php if (session()->getFlashdata('success')) : ?>
     <div class="alert alert-success alert-dismissible fade show" role="alert">
         <?= esc(session()->getFlashdata('success')) ?>
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        <button type="button" class="close" data-dismiss="alert" aria-label="Cerrar">
+            <span aria-hidden="true">&times;</span>
+        </button>
     </div>
 <?php endif; ?>
 
@@ -22,14 +26,14 @@
         <div class="card-header bg-secondary text-white">Listado de movimientos</div>
         <div class="card-body p-0">
 
-            <table class="table table-hover align-middle mb-0">
-                <thead class="table-light">
+            <table class="table table-hover mb-0">
+                <thead class="thead-light">
                     <tr>
                         <th>Origen</th>
                         <th>Destino</th>
                         <th>Tipo</th>
-                        <th class="text-end">DEBE</th>
-                        <th class="text-end">HABER</th>
+                        <th class="text-right">DEBE</th>
+                        <th class="text-right">HABER</th>
                         <th>Concepto</th>
                         <th>Fecha</th>
                         <th>Acciones</th>
@@ -64,22 +68,23 @@
                                 }
 
                                 $esAnulado = $tipo === 'gasto anulado';
+                                $textoTipo = $tipo !== '' ? ucfirst($tipo) : 'Movimiento';
 
                                 if ($esIngreso) {
-                                    $icono = '<i class="bi bi-arrow-down-circle-fill text-success me-1"></i>';
-                                    $etiqueta = '<span class="badge bg-success">Ingreso</span>';
+                                    $icono = '<i class="bi bi-arrow-down-circle-fill text-success mr-1"></i>';
+                                    $etiqueta = '<span class="badge badge-success text-white font-weight-bold px-2 py-1">Ingreso</span>';
                                 } elseif ($esEgreso) {
-                                    $icono = '<i class="bi bi-arrow-up-circle-fill text-danger me-1"></i>';
-                                    $etiqueta = '<span class="badge bg-danger">Egreso</span>';
+                                    $icono = '<i class="bi bi-arrow-up-circle-fill text-danger mr-1"></i>';
+                                    $etiqueta = '<span class="badge badge-danger text-white font-weight-bold px-2 py-1">Egreso</span>';
                                 } elseif ($tipo === 'transferencia') {
-                                    $icono = '<i class="bi bi-arrow-left-right text-primary me-1"></i>';
-                                    $etiqueta = '<span class="badge bg-primary">Transferencia</span>';
+                                    $icono = '<i class="bi bi-arrow-left-right text-primary mr-1"></i>';
+                                    $etiqueta = '<span class="badge badge-primary text-white font-weight-bold px-2 py-1">Transferencia</span>';
                                 } elseif ($esAnulado) {
-                                    $icono = '<i class="bi bi-x-circle text-secondary me-1"></i>';
-                                    $etiqueta = '<span class="badge bg-secondary">Anulado</span>';
+                                    $icono = '<i class="bi bi-x-circle text-dark mr-1"></i>';
+                                    $etiqueta = '<span class="badge badge-secondary text-white font-weight-bold px-2 py-1">Anulado</span>';
                                 } else {
                                     $icono = '';
-                                    $etiqueta = '<span class="badge bg-secondary">' . esc(ucfirst($tipo)) . '</span>';
+                                    $etiqueta = '<span class="badge badge-secondary text-white font-weight-bold px-2 py-1">' . esc($textoTipo) . '</span>';
                                 }
                             ?>
                             <tr class="<?= $esAnulado ? 'table-secondary' : '' ?>">
@@ -87,11 +92,11 @@
                                 <td><?= esc($movimiento['destino'] ?? 'Caja Central') ?></td>
                                 <td><?= $icono . $etiqueta ?></td>
 
-                                <td class="text-end text-success fw-bold">
+                                <td class="text-right text-success font-weight-bold">
                                     <?= $esIngreso ? '$' . number_format($monto, 2, ',', '.') : '—' ?>
                                 </td>
 
-                                <td class="text-end text-danger fw-bold">
+                                <td class="text-right text-danger font-weight-bold">
                                     <?= $esEgreso ? '$' . number_format($monto, 2, ',', '.') : '—' ?>
                                 </td>
 
